@@ -370,6 +370,33 @@ a {
   gap: 14px;
 }
 
+/* Catálogo: columnas fijas en 1, 2, 3, 4 o 6 (divisores del tamaño de página, 24) para que la
+   última fila no quede incompleta. Los cortes equivalen a tarjetas de mínimo 195px + 14px de gap;
+   entre 4 y 6 columnas se mantienen 4 para saltarse las 5. */
+.catalog-grid {
+  container-type: inline-size;
+}
+
+.catalog-grid .cards {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 404px) {
+  .catalog-grid .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (min-width: 613px) {
+  .catalog-grid .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (min-width: 822px) {
+  .catalog-grid .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@container (min-width: 1240px) {
+  .catalog-grid .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
 .card {
   position: relative;
   background: var(--panel);

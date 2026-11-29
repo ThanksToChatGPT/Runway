@@ -20,7 +20,9 @@ const EMPTY_FACETS: CatalogFacets = {
   priceRange: { min: null, max: null },
 };
 
-const PAGE_SIZE = 20;
+// 24 se reparte exacto en 1, 2, 3, 4 y 6 columnas (.catalog-grid nunca usa 5),
+// así la última fila de cada página queda completa.
+const PAGE_SIZE = 24;
 
 export default function CatalogPage() {
   const { cmp, user, hydrated, handleError } = useApp();
@@ -146,14 +148,16 @@ export default function CatalogPage() {
           </div>
         </div>
       ) : (
-        <div className="cards">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              cheapest={cheapest.has(product.id)}
-            />
-          ))}
+        <div className="catalog-grid">
+          <div className="cards">
+            {products.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                cheapest={cheapest.has(product.id)}
+              />
+            ))}
+          </div>
         </div>
       )}
 
